@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>전자공학부 로드맵</title>
+    <link rel="stylesheet" href="roadmap.css">
+</head>
+<body>
+
+<div class="roadmap-container">
+    <div class="legend">
+        <div class="legend-item"><div class="legend-color required" style="border: 1px solid var(--required-border)"></div> 전공필수</div>
+        <div class="legend-item"><div class="legend-color core" style="border: 1px solid var(--core-border)"></div> 전공핵심</div>
+        <div class="legend-item"><div class="legend-color advanced" style="border: 1px solid var(--advanced-border)"></div> 전공심화</div>
+        <div class="legend-item"><div class="legend-color design" style="border: 1px solid var(--design-border)"></div> 설계과목</div>
+        <div class="legend-item"><div class="legend-color" style="border: 1px solid var(--default-border)"></div> 일반전공</div>
+    </div>
+
+    <div class="viewport">
+        <div class="content-wrapper" id="roadmap-root">
+            <svg id="connector-canvas">
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+                        <path d="M0,0 L0,10 L10,5 Z" fill="#cbd5e1" id="arrow-head" />
+                    </marker>
+                    <marker id="arrow-active" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+                        <path d="M0,0 L0,10 L10,5 Z" fill="#ef4444" />
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<script src="roadmap.js"></script>
+
+<script>
+    // 3. 이 페이지에서 사용할 커리큘럼 데이터만 정의
+    const curriculum = [
+                        { id: "수학1", name: "수학1", sem: "1-1", type: "required" , row:1  },
+                        { id: "물리학1", name: "물리학1", sem: "1-1", type: "required", row:2},
+
+                        { id: "기초전자수학", name: "기초전자수학", sem: "1-2", parents: ["수학1"], row:1 },
+                        { id: "기초전자물리학", name: "기초전자물리학", sem: "1-2", parents: ["물리학1"], row:2 },
+                        { id: "C프로그래밍과실습", name: "C프로그래밍과실습", sem: "1-2", parents: ["컴퓨터학개론"], row:4},
+                        { id: "공학수학1", name: "공학수학1", sem: "1-2", row:7},
+                        { id: "기초전자실험및설계", name: "기초전자실험및설계", sem: "1-2", row:8},
+
+                        { id: "논리회로", name: "논리회로", sem: "2-1", type: "core", parents: ["기초전자수학","기초전자물리학","C프로그래밍과실습","공학수학1","기초전자실험및설계"], row:1 },
+                        { id: "인공지능기초와활용", name: "인공지능기초와활용", sem: "2-1", row:3},
+                        { id: "파이썬프로그래밍", name: "파이썬프로그래밍", sem: "2-1", parents: ["C프로그래밍과실습"], row:4},
+                        { id: "선형대수", name: "선형대수", sem: "2-1", parents: ["공학수학1"], row:7},
+                        { id: "전자공학실험1", name: "전자공학실험1", sem: "2-1", parents: ["기초전자실험및설계"], type: "required", row:8},
+                        
+                        { id: "이산수학", name: "이산수학", sem: "2-2", parents: ["선형대수"], row:5 },
+                        { id: "신호및시스템", name: "신호및시스템", sem: "2-2", parents: ["선형대수"], row:6 },
+                        { id: "수치해석", name: "수치해석", sem: "2-2", parents: ["선형대수"], row:7 },
+                        { id: "전자공학실험2", name: "전자공학실험2", sem: "2-2", type: "required", parents: ["전자공학실험1"], row:8},
+
+                        { id: "논리회로설계", name: "논리회로설계", sem: "3-1", type: "core", parents: ["논리회로"], row:1 },
+                        { id: "지능시스템개론", name: "지능시스템개론", sem: ["3-1", "3-2"], type: "advanced", parents: ["인공지능기초와활용"], row:3 },
+                        { id: "알고리즘1", name: "알고리즘1", sem: ["3-1", "3-2"], type: "advanced", parents: ["파이썬프로그래밍"], row:4 },
+                        { id: "딥러닝", name: "딥러닝", sem: "3-1", type: "advanced", parents: ["알고리즘1"], row:5 },
+                        { id: "딥러닝프로그램실습", name: "딥러닝프로그램실습", sem: "3-1", type: "advanced", parents: ["딥러닝"], row:6 },
+                        { id: "확률과정", name: "확률과정", sem: "3-1", type: "", parents: ["이산수학", "신호및시스템", "수치해석"], row:7 },
+
+                        { id: "영상처리", name: "영상처리", sem: "3-2", type: "advanced", parents: ["확률과정"], row:7 },
+
+                        { id: "디지털신호해석", name: "디지털신호해석", sem: ["4-1", "4-2"], type: "", parents: ["논리회로설계"], row:1},
+                        { id: "디지털신호처리실험", name: "디지털신호처리실험", sem: ["4-1", "4-2"], type: "", parents: ["논리회로설계"], row:2 },
+                        { id: "기계학습시스템설계", name: "기계학습시스템설계", sem: ["4-1", "4-2"], type: "", parents: ["지능시스템개론", "알고리즘1"], row:3 },
+                        { id: "사물컴퓨팅시스템설계", name: "사물컴퓨팅시스템설계", sem: ["4-1", "4-2"], type: "", parents: ["지능시스템개론", "알고리즘1"], row:4 },
+                        { id: "고급프로그래밍", name: "고급프로그래밍", sem: ["4-1", "4-2"], type: "", parents: ["지능시스템개론", "알고리즘1"], row:5 },
+                        { id: "컴퓨터비전", name: "컴퓨터비전", sem: ["4-1", "4-2"], type: "", parents: ["영상처리"], row:7 },
+                        { id: "전자공학종합설계1", name: "전자공학종합설계1", sem: "4-1", type: "design", parents: [""], row:8 },
+
+                        { id: "전자공학종합설계2", name: "전자공학종합설계2", sem: "4-2", type: "design", parents: ["전자공학종합설계1"], row:8 },
+                    ];
+
+    // 4. 로드맵 초기화 실행
+    window.addEventListener('load', () => {
+        initRoadmap(curriculum);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* roadmap.css */
+:root {
+    --bg-white: #ffffff;
+    --text-main: #334155;
+    --line-color: #cbd5e1;
+    --highlight-color: #ef4444; 
+    --accent-blue: #3b82f6;
+    --required-bg: #fefce8; --required-border: #eab308;
+    --design-bg: #f0fdf4; --design-border: #22c55e;
+    --core-bg: #eff6ff; --core-border: #3b82f6;
+    --advanced-bg: #faf5ff; --advanced-border: #a855f7;
+    --default-border: #cbd5e1;
+    --cell-w: 120px;
+    --cell-h: 30px;
+    --gap-x: 30px;
+    --gap-y: 10px;
+}
+
+/* body 스타일은 기존 PHP 페이지에 영향을 줄 수 있으므로 
+   .roadmap-container 같은 부모 클래스 내부로 한정하는 것이 좋습니다. */
+.roadmap-container {
+    background-color: #f1f5f9;
+    font-family: sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 20px;
+    overflow-x: visible;
+    width:1000px;
+}
+
+.legend {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;
+    display: flex; flex-direction: row; gap: 20px; justify-content: space-between;
+    width: 600px; margin-bottom: 20px;
+}
+.legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--text-main); }
+.legend-color { width: 24px; height: 14px; border-radius: 3px; border: 1px solid transparent; }
+
+.viewport {
+    width: 100%; max-width: 1000px; height: 500px;
+    background-color: var(--bg-white);
+    border: 1px solid #e2e8f0; border-radius: 8px;
+    overflow: auto; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.content-wrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, var(--cell-w));
+    grid-auto-rows: var(--cell-h);
+    column-gap: var(--gap-x);
+    row-gap: var(--gap-y);
+    padding: 40px;
+    min-width: 1400px;
+}
+
+#connector-canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+}
+
+.semester-header {
+    grid-row: 1; text-align: center; font-weight: 700; font-size: 0.9rem; color: var(--accent-blue);
+    padding-bottom: 10px; border-bottom: 2px solid #f1f5f9; align-self: end;
+}
+
+.course-card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.8rem; padding: 5px; box-sizing: border-box;
+    color: var(--text-main); transition: all 0.2s ease; cursor: pointer;
+    z-index: 1; width: 100%; height: 100%;
+}
+
+.course-card.active {
+    border-color: var(--highlight-color) !important; border-width: 2px;
+    color: var(--highlight-color); font-weight: bold; transform: scale(1.02); z-index: 10;
+}
+
+.required { background-color: var(--required-bg); border-color: var(--required-border); }
+.design { background-color: var(--design-bg); border-color: var(--design-border); }
+.core { background-color: var(--core-bg); border-color: var(--core-border); }
+.advanced { background-color: var(--advanced-bg); border-color: var(--advanced-border); }
+
+path { transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s; }
+path.active { stroke: var(--highlight-color); stroke-width: 2.5; opacity: 1 !important; }
