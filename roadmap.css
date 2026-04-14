@@ -23,7 +23,7 @@
     font-family: sans-serif;
     display: flex; flex-direction: column; align-items: center; padding: 20px;
     overflow-x: visible;
-    width:1000px;
+    width:1230px;
 }
 
 .legend {
@@ -36,7 +36,7 @@
 .legend-color { width: 24px; height: 14px; border-radius: 3px; border: 1px solid transparent; }
 
 .viewport {
-    width: 100%; max-width: 1000px; height: 500px;
+    width: 1230px; max-width: 1230px; height: 500px;
     background-color: var(--bg-white);
     border: 1px solid #e2e8f0; border-radius: 8px;
     overflow: auto; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
@@ -50,7 +50,7 @@
     column-gap: var(--gap-x);
     row-gap: var(--gap-y);
     padding: 40px;
-    min-width: 1400px;
+    min-width: 1100px;
 }
 
 #connector-canvas {
